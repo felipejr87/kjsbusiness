@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+/* ── KJS THEME ── */
+(function(){
+  var t = localStorage.getItem('kjs_theme');
+  document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+})();
+function kjs_toggleTheme(){
+  var cur  = document.documentElement.getAttribute('data-theme') || 'dark';
+  var next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('kjs_theme', next);
+  var ic = document.getElementById('theme-icon');
+  if(ic) ic.textContent = next === 'dark' ? '☀️' : '🌙';
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var t  = document.documentElement.getAttribute('data-theme') || 'dark';
+  var ic = document.getElementById('theme-icon');
+  if(ic) ic.textContent = t === 'dark' ? '☀️' : '🌙';
+});
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="KJS Business — A KJS encontra, negocia e entrega o que você quer. Carros, imóveis, motos, celulares e muito mais.">
+<title>KJS Business — KJS resolve pra você</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --black:   #0A0A0A;
+  --card:    #141414;
+  --card-2:  #1A1A1A;
+  --gold:    #D4A017;
+  --gold-d:  #B8860B;
+  --gold-bg: rgba(212,160,23,.08);
+  --gold-b:  rgba(212,160,23,.20);
+  --white:   #FFFFFF;
+  --gray:    #A0A0A0;
+  --sep:     rgba(255,255,255,.07);
+  --F:       'Sora', sans-serif;
+  --B:       'DM Sans', sans-serif;
+  --r:       14px;
+  --r-lg:    20px;
+  --ease:    cubic-bezier(.4,0,.2,1);
+  --spring:  cubic-bezier(.34,1.56,.64,1);
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--B);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font-family: var(--B); cursor: pointer; border: none; background: none; }
+
+/* ═══════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════ */
+.f-brand { font-family: var(--F); }
+.label {
+  font-family: var(--F);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ═══════════════════════════════════
+   BUTTONS
+═══════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--F);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  border-radius: var(--r);
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: all .22s var(--ease);
+  white-space: nowrap;
+  border: none;
+}
+.btn:active { transform: scale(.97); }
+
+.btn-gold {
+  background: var(--gold);
+  color: #000;
+}
+.btn-gold:hover { background: #e8b520; box-shadow: 0 8px 24px rgba(212,160,23,.35); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,.25);
+}
+.btn-outline:hover { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.05); }
+
+.btn-dark {
+  background: #000;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,.15);
+}
+.btn-dark:hover { background: #111; }
+
+.btn-lg { padding: 16px 36px; font-size: 15px; border-radius: 16px; }
+
+/* ═══════════════════════════════════
+   LAYOUT
+═══════════════════════════════════ */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+section { padding: 96px 0; }
+
+/* ═══════════════════════════════════
+   NAV
+═══════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 0 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10,10,10,.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--sep);
+  transition: all .3s var(--ease);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--F);
+  font-size: 17px;
+  font-weight: 800;
+  color: #000;
+  flex-shrink: 0;
+  letter-spacing: -.02em;
+}
+
+.logo-text {
+  font-family: var(--F);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--white);
+}
+
+.logo-text span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links a {
+  font-family: var(--F);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all .2s;
+}
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,.06); }
+
+.nav-cta {
+  font-family: var(--F);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--gold);
+  color: #000;
+  padding: 9px 18px;
+  border-radius: 9px;
+  transition: all .2s;
+}
+.nav-cta:hover { background: #e8b520; }
+
+/* ═══════════════════════════════════
+   HERO
+═══════════════════════════════════ */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-glow-1 {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,160,23,.10) 0%, transparent 65%);
+  top: -150px; right: -100px;
+}
+
+.hero-glow-2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,160,23,.05) 0%, transparent 60%);
+  bottom: 0; left: -80px;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .025;
+  background-image:
+    linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-b);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: var(--F);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  animation: fadeUp .6s .1s ease both;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .3; }
+}
+
+.hero-title {
+  font-family: var(--F);
+  font-size: clamp(42px, 8vw, 80px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: .95;
+  color: var(--white);
+  max-width: 700px;
+  animation: fadeUp .7s .2s ease both;
+}
+
+.hero-title .gold { color: var(--gold); }
+
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--gray);
+  line-height: 1.7;
+  max-width: 460px;
+  animation: fadeUp .7s .35s ease both;
+}
+
+.hero-sub strong { color: var(--white); font-weight: 500; }
+
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp .7s .45s ease both;
+}
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp .7s .55s ease both;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--F);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+  letter-spacing: .04em;
+}
+
+.trust-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.hero-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 560px;
+  animation: fadeUp .7s .65s ease both;
+}
+
+.cat-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--sep);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--F);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+  transition: all .2s;
+}
+.cat-chip:hover {
+  border-color: var(--gold-b);
+  color: var(--gold);
+  background: var(--gold-bg);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════
+   COMO FUNCIONA
+═══════════════════════════════════ */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--sep);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  margin-top: 56px;
+  position: relative;
+}
+
+.step-card {
+  background: var(--card);
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-b), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.step-card:hover { background: var(--card-2); }
+.step-card:hover::before { opacity: 1; }
+
+.step-num {
+  font-family: var(--F);
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--gold);
+  opacity: .25;
+  transition: opacity .3s;
+}
+
+.step-card:hover .step-num { opacity: .6; }
+
+.step-title {
+  font-family: var(--F);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.step-desc {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════
+   CATEGORIAS
+═══════════════════════════════════ */
+.cats-section { background: var(--card); padding: 80px 0; }
+
+.cats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.cat-card {
+  background: var(--black);
+  border: 1px solid var(--sep);
+  border-radius: var(--r-lg);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+  transition: all .24s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.cat-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+  border: 1px solid transparent;
+  transition: border-color .24s;
+}
+
+.cat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,.5);
+}
+
+.cat-card:hover::after { border-color: var(--gold-b); }
+
+.cat-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.cat-card-name {
+  font-family: var(--F);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -.01em;
+}
+
+.cat-card-desc {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+.cat-card-arrow {
+  margin-top: auto;
+  font-family: var(--F);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all .2s;
+}
+
+.cat-card:hover .cat-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ═══════════════════════════════════
+   ANÚNCIOS
+═══════════════════════════════════ */
+.ads-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.ad-card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--sep);
+  transition: all .24s var(--ease);
+  cursor: pointer;
+}
+
+.ad-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  border-color: var(--gold-b);
+}
+
+.ad-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--card-2);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .4s var(--ease);
+}
+
+.ad-card:hover .ad-img img { transform: scale(1.04); }
+
+.ad-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 40px;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+}
+
+.ad-placeholder span {
+  font-family: var(--F);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.ad-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--sep);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--F);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ad-badge-destaque {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--F);
+  font-size: 10px;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.ad-body { padding: 18px; }
+
+.ad-title {
+  font-family: var(--F);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -.01em;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-specs {
+  font-size: 12px;
+  color: var(--gray);
+  margin-bottom: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-price {
+  font-family: var(--F);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.ad-price span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray);
+  letter-spacing: 0;
+}
+
+.ad-pay-icons {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.pay-tag {
+  font-family: var(--F);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--gray);
+}
+
+.ad-btn {
+  width: 100%;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-b);
+  color: var(--gold);
+  border-radius: 10px;
+  padding: 11px;
+  font-family: var(--F);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ad-btn:hover { background: var(--gold); color: #000; }
+
+.ads-footer {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ═══════════════════════════════════
+   SOBRE
+═══════════════════════════════════ */
+.sobre-section { background: var(--card); }
+
+.sobre-inner {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.sobre-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.sobre-photo {
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-bg), var(--card-2));
+  border: 2px solid var(--gold-b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--F);
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: -.03em;
+  flex-shrink: 0;
+  box-shadow: 0 0 60px rgba(212,160,23,.12);
+}
+
+.sobre-sig {
+  font-family: var(--F);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -.01em;
+  text-align: center;
+}
+
+.sobre-sig span { color: var(--gold); }
+
+.sobre-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.stat-box {
+  text-align: center;
+  flex: 1;
+  background: var(--black);
+  border: 1px solid var(--sep);
+  border-radius: var(--r);
+  padding: 18px 12px;
+}
+
+.stat-num {
+  font-family: var(--F);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--gold);
+}
+
+.stat-label-s {
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.sobre-text { display: flex; flex-direction: column; gap: 24px; }
+
+.sobre-quote {
+  font-family: var(--F);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.sobre-quote em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.sobre-body {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+.sobre-body strong { color: var(--white); font-weight: 500; }
+
+/* ═══════════════════════════════════
+   PAGAMENTO
+═══════════════════════════════════ */
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.pay-card {
+  background: var(--card);
+  border: 1px solid var(--sep);
+  border-radius: var(--r-lg);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: all .2s;
+}
+
+.pay-card:hover {
+  border-color: var(--gold-b);
+  background: var(--card-2);
+}
+
+.pay-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.pay-name {
+  font-family: var(--F);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -.01em;
+}
+
+.pay-desc {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+.pay-note {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: rgba(160,160,160,.6);
+}
+
+/* ═══════════════════════════════════
+   CTA FINAL
+═══════════════════════════════════ */
+.cta-final {
+  background: var(--gold);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(0,0,0,.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(0,0,0,.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.cta-final-inner {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.cta-final-title {
+  font-family: var(--F);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: #000;
+}
+
+.cta-final-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(0,0,0,.65);
+  max-width: 440px;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════
+   FOOTER
+═══════════════════════════════════ */
+.footer {
+  background: #050505;
+  border-top: 1px solid var(--sep);
+  padding: 48px 0 32px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.footer-logo { display: flex; align-items: center; gap: 10px; }
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-links a {
+  font-family: var(--F);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+.footer-legal {
+  font-size: 11px;
+  color: rgba(160,160,160,.4);
+  line-height: 1.6;
+  max-width: 540px;
+}
+
+/* ═══════════════════════════════════
+   FAB WHATSAPP
+═══════════════════════════════════ */
+.fab-wpp {
+  position: fixed;
+  bottom: 24px; right: 20px;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 4px 20px rgba(37,211,102,.45);
+  z-index: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .22s var(--spring);
+  animation: fabIn .5s 1s var(--spring) both;
+}
+
+.fab-wpp:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 32px rgba(37,211,102,.55);
+}
+
+.fab-wpp:active { transform: scale(.95); }
+
+@keyframes fabIn {
+  from { opacity: 0; transform: scale(0); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ═══════════════════════════════════
+   SECTION HEADERS
+═══════════════════════════════════ */
+.section-header { margin-bottom: 12px; }
+.section-title {
+  font-family: var(--F);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  color: var(--white);
+}
+
+.section-title .gold { color: var(--gold); }
+
+.section-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--gray);
+  margin-top: 12px;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════
+   DIVIDER
+═══════════════════════════════════ */
+.divider {
+  height: 1px;
+  background: var(--sep);
+  margin: 0;
+}
+
+/* ═══════════════════════════════════
+   LOADING
+═══════════════════════════════════ */
+.skeleton {
+  background: linear-gradient(90deg, #1a1a1a 25%, #222 50%, #1a1a1a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE — TABLET
+═══════════════════════════════════ */
+@media (max-width: 1023px) {
+  .cats-grid { grid-template-columns: repeat(2, 1fr); }
+  .ads-grid  { grid-template-columns: repeat(2, 1fr); }
+  .sobre-inner { grid-template-columns: 1fr; gap: 40px; }
+  .sobre-visual { flex-direction: row; justify-content: center; gap: 32px; align-items: flex-start; }
+  .steps-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE — MOBILE
+═══════════════════════════════════ */
+@media (max-width: 640px) {
+  section { padding: 72px 0; }
+
+  .nav-links { display: none; }
+
+  .hero { padding-top: 64px; min-height: 100svh; }
+
+  .cats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cat-card  { padding: 20px 18px; }
+
+  .ads-grid  { grid-template-columns: 1fr; }
+
+  .pay-grid  { grid-template-columns: 1fr; gap: 12px; }
+
+  .sobre-visual { flex-direction: column; align-items: center; }
+  .sobre-stats  { width: 100%; }
+
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .hero-ctas .btn { width: 100%; }
+
+  .btn-lg { padding: 16px 24px; }
+
+  .cta-final { padding: 72px 0; }
+}
+
+/* ═══════════════════════════════════
+   TEMA CLARO — sobreposição de variáveis
+═══════════════════════════════════ */
+[data-theme="light"] {
+  --black:   #F2F2F4;
+  --card:    #FFFFFF;
+  --card-2:  #EAEAEC;
+  --white:   #0A0A0A;
+  --gray:    #5C5C5C;
+  --sep:     rgba(0,0,0,.09);
+  --gold-bg: rgba(212,160,23,.10);
+  --gold-b:  rgba(212,160,23,.32);
+}
+
+/* Nav */
+[data-theme="light"] .nav {
+  background: rgba(242,242,244,.94);
+  border-bottom-color: rgba(0,0,0,.09);
+}
+[data-theme="light"] .nav-links a { color: #555; }
+[data-theme="light"] .nav-links a:hover { background: rgba(0,0,0,.05); color: #111; }
+[data-theme="light"] .logo-text { color: #0A0A0A; }
+
+/* Hero */
+[data-theme="light"] .hero { background: var(--black); }
+[data-theme="light"] .hero-eyebrow { background: rgba(212,160,23,.10); }
+
+/* Steps */
+[data-theme="light"] .step-card { background: #FFFFFF; }
+[data-theme="light"] .steps-grid { background: rgba(0,0,0,.08); }
+
+/* Categorias */
+[data-theme="light"] .cats-section { background: #FFFFFF; }
+[data-theme="light"] .cat-card { background: var(--black); border-color: rgba(0,0,0,.08); }
+
+/* Anúncios */
+[data-theme="light"] .ad-card { background: #FFFFFF; border-color: rgba(0,0,0,.08); }
+[data-theme="light"] .ad-card:hover { border-color: var(--gold-b); box-shadow: 0 16px 40px rgba(0,0,0,.12); }
+[data-theme="light"] .ad-badge { background: rgba(255,255,255,.85); color: #0A0A0A; border-color: rgba(0,0,0,.10); }
+[data-theme="light"] .ad-placeholder { background: linear-gradient(135deg,#E8E8E8,#F5F5F5); }
+[data-theme="light"] .ad-title { color: #0A0A0A; }
+[data-theme="light"] .ad-btn { background: var(--gold-bg); }
+
+/* Sobre */
+[data-theme="light"] .sobre-section { background: #FFFFFF; }
+[data-theme="light"] .stat-box { background: var(--black); border-color: rgba(0,0,0,.08); }
+[data-theme="light"] .sobre-photo { box-shadow: 0 0 40px rgba(212,160,23,.10); }
+
+/* Pagamento */
+[data-theme="light"] .pay-card { background: #FFFFFF; border-color: rgba(0,0,0,.08); }
+[data-theme="light"] .pay-card:hover { background: #FAFAFA; border-color: var(--gold-b); }
+[data-theme="light"] .pay-name { color: #0A0A0A; }
+
+/* Footer */
+[data-theme="light"] .footer { background: #E2E2E5; border-top-color: rgba(0,0,0,.09); }
+[data-theme="light"] .footer-legal { color: rgba(0,0,0,.4); }
+
+/* Dividers */
+[data-theme="light"] .divider { background: rgba(0,0,0,.07); }
+
+/* Botões */
+[data-theme="light"] .btn-outline {
+  border-color: rgba(0,0,0,.22); color: #0A0A0A;
+}
+[data-theme="light"] .btn-outline:hover {
+  border-color: rgba(0,0,0,.5); background: rgba(0,0,0,.04);
+}
+[data-theme="light"] .cta-final .btn-dark { background: #0A0A0A; color: var(--gold); }
+
+/* Skeleton */
+[data-theme="light"] .skeleton {
+  background: linear-gradient(90deg,#DADADA 25%,#EEEEEE 50%,#DADADA 75%);
+  background-size: 200% 100%;
+}
+/* Hero grid */
+[data-theme="light"] .hero-grid { filter: invert(1); }
+
+/* Toggle */
+[data-theme="light"] #theme-toggle { background: #FFFFFF; border-color: rgba(0,0,0,.12); }
+
+/* Toggle button */
+#theme-toggle {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--sep);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px;
+  transition: all .22s; flex-shrink: 0;
+  margin-left: 4px;
+}
+#theme-toggle:hover { border-color: var(--gold-b); background: var(--gold-bg); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="logo-mark">K</div>
+    <div class="logo-text">KJS <span>Business</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#como">Como funciona</a>
+    <a href="#anuncios">Anúncios</a>
+    <a href="#sobre">Sobre KJS</a>
+    <a href="#pagamento">Pagamento</a>
+  </div>
+  <a class="nav-cta" onclick="abrirWhatsApp(templateGeral())">
+    💬 Falar agora
+  </a>
+  <button id="theme-toggle" onclick="kjs_toggleTheme()" title="Alternar tema" aria-label="Modo claro">
+    <span id="theme-icon">☀️</span>
+  </button>
+</nav>
+
+
+<!-- ═══════════════════
+     HERO
+═══════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container">
+    <div class="hero-body">
+
+      <div class="hero-eyebrow">Intermediador independente · São Paulo</div>
+
+      <h1 class="hero-title">
+        Você quer.<br>
+        <span class="gold">KJS resolve.</span>
+      </h1>
+
+      <p class="hero-sub">
+        De <strong>carros e imóveis</strong> a <strong>celulares e motos</strong> —
+        A KJS encontra o produto certo, negocia o melhor preço e entrega pra você.
+        Sem complicação.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-gold btn-lg" href="#anuncios">Ver anúncios disponíveis</a>
+        <a class="btn btn-outline btn-lg" onclick="abrirWhatsApp()">💬 Falar no WhatsApp</a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="trust-item"><div class="trust-dot"></div>PIX</div>
+        <div class="trust-item"><div class="trust-dot"></div>Cartão parcelado</div>
+        <div class="trust-item"><div class="trust-dot"></div>Sem burocracia</div>
+        <div class="trust-item"><div class="trust-dot"></div>Negócio garantido</div>
+      </div>
+
+      <div class="hero-categories">
+        <div class="cat-chip">🚗 Carros</div>
+        <div class="cat-chip">🏠 Imóveis</div>
+        <div class="cat-chip">🏍️ Motos</div>
+        <div class="cat-chip">📱 Celulares</div>
+        <div class="cat-chip">🔄 Repasses</div>
+        <div class="cat-chip">✨ Outros produtos</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════
+     COMO FUNCIONA
+═══════════════════ -->
+<section id="como">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Como funciona</div>
+      <h2 class="section-title">Simples assim.</h2>
+      <p class="section-sub">Você descreve o que quer. A KJS faz o trabalho chato por você.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Você descreve o que quer</div>
+        <p class="step-desc">Carro, imóvel, moto, celular — manda a descrição, faixa de preço e localização. Quanto mais detalhes, melhor.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">A KJS encontra e negocia</div>
+        <p class="step-desc">Pesquisa, visita, avalia e negocia com o vendedor. Você não precisa se preocupar com nada disso.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Negócio fechado.</div>
+        <p class="step-desc">Você recebe exatamente o que pediu, pelo melhor preço possível. Sem surpresa, sem enrolação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════
+     CATEGORIAS
+═══════════════════ -->
+<section class="cats-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">O que A KJS negocia</div>
+      <h2 class="section-title">Qualquer produto.<br><span class="gold">Qualquer negociação.</span></h2>
+      <p class="section-sub">Não importa o produto — se tem vendedor e comprador, A KJS está no meio resolvendo.</p>
+    </div>
+
+    <div class="cats-grid">
+      <div class="cat-card" onclick="abrirWhatsApp(templateCategoria('carro'))">
+        <div class="cat-icon">🚗</div>
+        <div class="cat-card-name">Carros</div>
+        <p class="cat-card-desc">Nacionais, importados, seminovos ou direto do proprietário. A KJS avalia, vistoria e negocia.</p>
+        <div class="cat-card-arrow">Quero um carro →</div>
+      </div>
+      <div class="cat-card" onclick="abrirWhatsApp(templateCategoria('imovel'))">
+        <div class="cat-icon">🏠</div>
+        <div class="cat-card-name">Imóveis</div>
+        <p class="cat-card-desc">Casas, apartamentos, terrenos e salas comerciais. Compra, venda ou repasse.</p>
+        <div class="cat-card-arrow">Quero um imóvel →</div>
+      </div>
+      <div class="cat-card" onclick="abrirWhatsApp(templateCategoria('moto'))">
+        <div class="cat-icon">🏍️</div>
+        <div class="cat-card-name">Motos</div>
+        <p class="cat-card-desc">Esportivas, custom, trail, trabalho ou lazer. Do proprietário direto ou repasse de loja.</p>
+        <div class="cat-card-arrow">Quero uma moto →</div>
+      </div>
+      <div class="cat-card" onclick="abrirWhatsApp(templateCategoria('celular'))">
+        <div class="cat-icon">📱</div>
+        <div class="cat-card-name">Celulares</div>
+        <p class="cat-card-desc">iPhone, Samsung, Android — novos, seminovos ou lacrados. Avaliação completa antes de fechar.</p>
+        <div class="cat-card-arrow">Quero um celular →</div>
+      </div>
+      <div class="cat-card" onclick="abrirWhatsApp(templateCategoria('repasse'))">
+        <div class="cat-icon">🔄</div>
+        <div class="cat-card-name">Repasses de Loja</div>
+        <p class="cat-card-desc">A KJS tem acesso a produtos em repasse de lojas e concessionárias com preços diferenciados.</p>
+        <div class="cat-card-arrow">Ver repasses →</div>
+      </div>
+      <div class="cat-card" onclick="abrirWhatsApp(templateCategoria('outro'))">
+        <div class="cat-icon">✨</div>
+        <div class="cat-card-name">Outros Produtos</div>
+        <p class="cat-card-desc">Eletrônicos, equipamentos, itens de valor — se tem comprador e vendedor, A KJS negocia.</p>
+        <div class="cat-card-arrow">Falar sobre produto →</div>
+      </div>
+      <div class="cat-card" onclick="abrirWhatsApp(templateCategoria('vender'))">
+        <div class="cat-icon">📢</div>
+        <div class="cat-card-name">Quer Vender?</div>
+        <p class="cat-card-desc">A KJS também encontra compradores qualificados para o seu produto. Sem anúncio, sem espera.</p>
+        <div class="cat-card-arrow">Quero vender →</div>
+      </div>
+      <div class="cat-card" onclick="abrirWhatsApp(templateCategoria('consultoria'))">
+        <div class="cat-icon">🤝</div>
+        <div class="cat-card-name">Consultoria</div>
+        <p class="cat-card-desc">Não sabe se o preço está justo? A KJS avalia o negócio antes de você assinar qualquer coisa.</p>
+        <div class="cat-card-arrow">Pedir consultoria →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════
+     ANÚNCIOS
+═══════════════════ -->
+<section id="anuncios">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Produtos disponíveis</div>
+      <h2 class="section-title">Disponíveis <span class="gold">agora.</span></h2>
+      <p class="section-sub">Produtos verificados por KJS. Clique em qualquer um para demonstrar interesse.</p>
+    </div>
+
+    <div class="ads-grid" id="ads-grid">
+      <!-- Carregado via JS -->
+    </div>
+
+    <div class="ads-footer">
+      <a class="btn btn-outline" onclick="abrirWhatsApp(templateGeral())">
+        Ver todos os produtos →
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════
+     SOBRE
+═══════════════════ -->
+<section id="sobre" class="sobre-section">
+  <div class="container">
+    <div class="sobre-inner">
+
+      <div class="sobre-visual">
+        <div class="sobre-photo">K</div>
+        <div class="sobre-sig">
+          KJS<br><span>KJS Business</span>
+        </div>
+        <div class="sobre-stats">
+          <div class="stat-box">
+            <div class="stat-num">+100</div>
+            <div class="stat-label-s">negócios<br>fechados</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-label-s">negócios<br>entregues</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sobre-text">
+        <div class="label">Sobre KJS</div>
+        <h2 class="sobre-quote">
+          "Não sou uma loja.<br>Sou o cara que <em>resolve</em><br>do começo ao fim."
+        </h2>
+        <p class="sobre-body">
+          A KJS intermediou <strong>dezenas de negócios</strong> em carros, imóveis, motos, celulares
+          e muito mais. O modelo é simples: você descreve o que quer, ele usa a rede de contatos
+          e o conhecimento de mercado para encontrar a melhor opção pelo melhor preço.
+        </p>
+        <p class="sobre-body">
+          Você não paga para buscar — o lucro vem da negociação com o vendedor.
+          <strong>Seu interesse é o interesse da KJS</strong>: fechar o melhor negócio possível.
+        </p>
+        <a class="btn btn-gold" onclick="abrirWhatsApp(templateCategoria('outro'))">
+          💬 Fala comigo →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════
+     PAGAMENTO
+═══════════════════ -->
+<section id="pagamento">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Formas de pagamento</div>
+      <h2 class="section-title">Do jeito que<br><span class="gold">funciona pra você.</span></h2>
+    </div>
+
+    <div class="pay-grid">
+      <div class="pay-card">
+        <div class="pay-icon-wrap">⚡</div>
+        <div class="pay-name">PIX</div>
+        <p class="pay-desc">À vista, na hora. Transferência instantânea com confirmação imediata.</p>
+      </div>
+      <div class="pay-card">
+        <div class="pay-icon-wrap">💳</div>
+        <div class="pay-name">Débito</div>
+        <p class="pay-desc">À vista na maquininha. Todas as bandeiras aceitas.</p>
+      </div>
+      <div class="pay-card">
+        <div class="pay-icon-wrap">💰</div>
+        <div class="pay-name">Crédito parcelado</div>
+        <p class="pay-desc">Parcelado na maquininha. Condições variam por produto — consulte KJS.</p>
+      </div>
+    </div>
+    <p class="pay-note">Condições de parcelamento variam por item e bandeira. Consulte KJS antes de fechar.</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════
+     CTA FINAL
+═══════════════════ -->
+<section class="cta-final">
+  <div class="container">
+    <div class="cta-final-inner">
+      <h2 class="cta-final-title">
+        Sabe o que quer.<br>Agora é só falar.
+      </h2>
+      <p class="cta-final-sub">Descreve o produto, faixa de preço e localização — A KJS responde e já começa a resolver.</p>
+      <button class="btn btn-dark btn-lg" onclick="abrirWhatsApp()">
+        💬 Falar com KJS no WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="logo-mark">K</div>
+        <div class="logo-text">KJS <span>Business</span></div>
+      </div>
+      <div class="footer-links">
+        <a href="https://instagram.com/kjs.business" target="_blank">
+          📸 @kjs.business
+        </a>
+        <a onclick="abrirWhatsApp()">
+          💬 WhatsApp
+        </a>
+      </div>
+      <p class="footer-legal">
+        © 2026 KJS Business · Todos os direitos reservados<br>
+        KJS atua como intermediador autônomo independente. Não é imobiliária registrada,
+        concessionária, loja de celulares nem qualquer outro estabelecimento comercial formal.
+        Toda negociação é feita diretamente entre as partes, com KJS como facilitador.
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- FAB WHATSAPP -->
+<a class="fab-wpp" onclick="abrirWhatsApp()" title="Falar com KJS no WhatsApp">💬</a>
+
+
+<script>
+/* ═══════════════════════════════════
+   CONFIG
+═══════════════════════════════════ */
+var NUMERO_KLEBER = '5511952508970';
+var SUPABASE_URL  = 'https://nmdshljajpcnvnoebaqi.supabase.co';
+var SUPABASE_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tZHNobGphanBjbnZub2ViYXFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxNzA1MzYsImV4cCI6MjA5MTc0NjUzNn0.O2Ck7wif8Am1i2SY9aP5EsGNhf8iUO1h0_55L4c7Gyo';
+
+/* ═══════════════════════════════════
+   WHATSAPP — templates com saudação + produto
+═══════════════════════════════════ */
+function saudacao() {
+  var h = new Date().getHours();
+  if (h >= 5  && h < 12) return 'Bom dia';
+  if (h >= 12 && h < 18) return 'Boa tarde';
+  return 'Boa noite';
+}
+
+// Template genérico (sem produto específico)
+function templateGeral() {
+  return saudacao() + ', KJS! Acessei o site do KJS Business e tenho interesse em saber mais sobre os produtos disponíveis. Pode me ajudar?';
+}
+
+// Template com produto específico (chamado pelo card)
+function templateProduto(titulo, preco, tipo) {
+  var emoji = { carro: '🚗', imovel: '🏠', moto: '🏍️', celular: '📱', repasse: '🔄', eletronico: '💻', outro: '✨' };
+  var ic = emoji[tipo] || '✨';
+  return saudacao() + ', KJS! Vi o anúncio *' + titulo + '* ' + ic
+    + (preco ? ' por *' + preco + '*' : '')
+    + ' no KJS Business e tenho interesse. Pode me passar mais detalhes?';
+}
+
+// Template por categoria (sem produto específico)
+function templateCategoria(categoria) {
+  var msgs = {
+    carro:    'estou procurando um carro e gostaria da sua ajuda para encontrar o melhor negócio.',
+    imovel:   'estou buscando um imóvel e queria entender como funciona sua intermediação.',
+    moto:     'tenho interesse em moto e queria ver o que está disponível.',
+    celular:  'estou procurando um celular e queria saber o que você tem disponível.',
+    repasse:  'tenho interesse em repasse de loja. O que você tem disponível?',
+    outro:    'preciso de ajuda com uma negociação e queria entender como você trabalha.',
+    vender:   'quero vender um produto e preciso de um intermediador. Pode me ajudar?',
+    consultoria: 'preciso de uma consultoria para avaliar um negócio antes de fechar. Você faz isso?',
+  };
+  var detalhe = msgs[categoria] || 'quero saber mais sobre os seus serviços.';
+  return saudacao() + ', KJS! Vi o site do KJS Business e ' + detalhe;
+}
+
+function abrirWhatsApp(texto) {
+  var msg = texto || templateGeral();
+  window.open('https://wa.me/' + NUMERO_KLEBER + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+/* ═══════════════════════════════════
+   ÍCONE / EMOJI por tipo de produto
+═══════════════════════════════════ */
+var TIPO_CONFIG = {
+  'carro':    { emoji: '🚗', label: 'Carro' },
+  'imovel':   { emoji: '🏠', label: 'Imóvel' },
+  'moto':     { emoji: '🏍️', label: 'Moto' },
+  'celular':  { emoji: '📱', label: 'Celular' },
+  'repasse':  { emoji: '🔄', label: 'Repasse' },
+  'eletronico': { emoji: '💻', label: 'Eletrônico' },
+  'outro':    { emoji: '✨', label: 'Produto' },
+};
+
+function getTipoConfig(tipo) {
+  return TIPO_CONFIG[tipo] || TIPO_CONFIG['outro'];
+}
+
+/* ═══════════════════════════════════
+   FORMATAR PREÇO
+═══════════════════════════════════ */
+function formatarPreco(valor) {
+  if (!valor) return '—';
+  return new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(valor);
+}
+
+/* ═══════════════════════════════════
+   SPECS RESUMIDAS por tipo
+═══════════════════════════════════ */
+function buildSpecs(item) {
+  var parts = [];
+  if (item.ano)     parts.push(item.ano);
+  if (item.km)      parts.push(Number(item.km).toLocaleString('pt-BR') + ' km');
+  if (item.cidade)  parts.push(item.cidade);
+  if (item.area_m2) parts.push(item.area_m2 + ' m²');
+  if (item.marca)   parts.push(item.marca);
+  if (item.modelo)  parts.push(item.modelo);
+  return parts.slice(0, 3).join(' · ') || 'Consulte detalhes';
+}
+
+/* ═══════════════════════════════════
+   BUILD CARD HTML
+═══════════════════════════════════ */
+function buildAdCard(item) {
+  var tipo = getTipoConfig(item.tipo);
+  var _fotoPath = (item.fotos && item.fotos.length > 0) ? item.fotos[0] : null;
+  var foto = _fotoPath
+    ? (_fotoPath.startsWith('http') ? _fotoPath : SUPABASE_URL + '/storage/v1/object/public/fotos-kjs/' + _fotoPath)
+    : null;
+  var specs = buildSpecs(item);
+  var msgWpp = templateProduto(item.titulo || 'produto', formatarPreco(item.valor_venda), item.tipo);
+
+  var payTags = '';
+  if (item.aceita_pix)     payTags += '<span class="pay-tag">PIX</span>';
+  if (item.aceita_debito)  payTags += '<span class="pay-tag">Débito</span>';
+  if (item.aceita_credito) payTags += '<span class="pay-tag">Crédito</span>';
+
+  var imgHtml = foto
+    ? '<img src="' + foto + '" alt="' + (item.titulo||'') + '" loading="lazy">'
+    : '<div class="ad-placeholder">' + tipo.emoji + '<span>Em breve</span></div>';
+
+  var destaqueHtml = item.destaque
+    ? '<div class="ad-badge-destaque">Destaque</div>'
+    : '';
+
+  return '<div class="ad-card" onclick="abrirWhatsApp(\'' + msgWpp.replace(/'/g, "\\'") + '\')">'
+    + '<div class="ad-img">'
+    +   imgHtml
+    +   '<div class="ad-badge">' + tipo.emoji + ' ' + tipo.label + '</div>'
+    +   destaqueHtml
+    + '</div>'
+    + '<div class="ad-body">'
+    +   '<div class="ad-title">' + (item.titulo || 'Produto disponível') + '</div>'
+    +   '<div class="ad-specs">' + specs + '</div>'
+    +   '<div class="ad-price">' + formatarPreco(item.valor_venda) + ' <span>à vista</span></div>'
+    +   '<div class="ad-pay-icons">' + payTags + '</div>'
+    +   '<button class="ad-btn" onclick="event.stopPropagation(); abrirWhatsApp(\'' + msgWpp.replace(/'/g, "\\'") + '\')">'
+    +     'Tenho interesse →'
+    +   '</button>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ═══════════════════════════════════
+   PLACEHOLDERS SE VAZIO
+═══════════════════════════════════ */
+function renderPlaceholders() {
+  var grid = document.getElementById('ads-grid');
+  var placeholders = [
+    { emoji: '🚗', label: 'Carro', desc: 'Seminovo selecionado' },
+    { emoji: '🏠', label: 'Imóvel', desc: 'Apartamento ou casa' },
+    { emoji: '📱', label: 'Celular', desc: 'iPhone ou Android' },
+  ];
+  grid.innerHTML = placeholders.map(function(p) {
+    return '<div class="ad-card" onclick="abrirWhatsApp(templateGeral())">'
+      + '<div class="ad-img">'
+      +   '<div class="ad-placeholder">' + p.emoji + '<span>' + p.desc + '</span></div>'
+      +   '<div class="ad-badge">' + p.emoji + ' ' + p.label + '</div>'
+      + '</div>'
+      + '<div class="ad-body">'
+      +   '<div class="ad-title">Em breve</div>'
+      +   '<div class="ad-specs">Novos produtos chegando</div>'
+      +   '<div class="ad-price" style="font-size:16px;color:var(--gray)">Consulte disponibilidade</div>'
+      +   '<button class="ad-btn" onclick="event.stopPropagation(); abrirWhatsApp(\'Quero saber o que está disponível em ' + p.label.toLowerCase() + '!\')">'
+      +     '💬 Tenho interesse →'
+      +   '</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+/* ═══════════════════════════════════
+   RENDER SKELETONS
+═══════════════════════════════════ */
+function renderSkeletons() {
+  var grid = document.getElementById('ads-grid');
+  var skeletons = '';
+  for (var i = 0; i < 6; i++) {
+    skeletons += '<div class="ad-card">'
+      + '<div class="ad-img skeleton"></div>'
+      + '<div class="ad-body">'
+      +   '<div class="skeleton" style="height:16px;width:80%;margin-bottom:8px"></div>'
+      +   '<div class="skeleton" style="height:12px;width:60%;margin-bottom:14px"></div>'
+      +   '<div class="skeleton" style="height:28px;width:50%;margin-bottom:8px"></div>'
+      +   '<div class="skeleton" style="height:40px;width:100%"></div>'
+      + '</div>'
+      + '</div>';
+  }
+  grid.innerHTML = skeletons;
+}
+
+/* ═══════════════════════════════════
+   CARREGAR ANÚNCIOS DO SUPABASE
+═══════════════════════════════════ */
+async function carregarAnuncios() {
+  renderSkeletons();
+
+  // Se Supabase não estiver configurado, mostrar placeholders
+  if (SUPABASE_URL.includes('SEU_PROJETO') || SUPABASE_KEY.includes('SUA_ANON')) {
+    setTimeout(renderPlaceholders, 600);
+    return;
+  }
+
+  try {
+    var res = await fetch(
+      SUPABASE_URL + '/rest/v1/anuncios'
+        + '?select=id,tipo,titulo,valor_venda,fotos,marca,modelo,ano,km,cidade,area_m2,aceita_pix,aceita_credito,aceita_debito,destaque'
+        + '&status=eq.disponivel'
+        + '&order=destaque.desc,criado_em.desc'
+        + '&limit=6',
+      {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        }
+      }
+    );
+
+    var data = await res.json();
+    var grid = document.getElementById('ads-grid');
+
+    if (!data || data.length === 0) {
+      renderPlaceholders();
+      return;
+    }
+
+    grid.innerHTML = data.map(buildAdCard).join('');
+
+  } catch (e) {
+    console.warn('Supabase não conectado:', e.message);
+    renderPlaceholders();
+  }
+}
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function() {
+  carregarAnuncios();
+});
+</script>
+
+</body>
+</html>
